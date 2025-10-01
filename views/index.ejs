@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер привычек</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f0f0 0%, #e8e2e2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #4a4a4a;
+        }
+        
+        .container {
+            max-width: 1550px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 160, 160, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(230, 220, 220, 0.5);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #d9d2e9 0%, #c9c0e0 100%);
+            color: #6a5f8c;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 300;
+            color: #5a4f7a;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .form-section {
+            background: linear-gradient(135deg, #f8f5ff 0%, #f0ecff 100%);
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(230, 220, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(180, 160, 200, 0.08);
+        }
+        
+        .form-section h2 {
+            color: #7a6f9c;
+            margin-bottom: 50px;
+            font-weight: 400;
+            font-size: 1.5em;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #7a6f9c;
+            font-size: 1.1em;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0d6f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.7);
+            color: #6c6659;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #c9b8e3;
+            box-shadow: 0 0 0 3px rgba(201, 184, 227, 0.2);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #a89ebf;
+        }
+        
+        /* Обновленные стили кнопок */
+        button {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #d9d2e9 0%, #c9c0e0 100%);
+            color: #5a4f7a;
+            box-shadow: 0 4px 12px rgba(180, 160, 200, 0.15);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(180, 160, 200, 0.25);
+            color: #4a3f6a;
+        }
+        
+        .habits-list h2 {
+            color: #7a6f9c;
+            margin-bottom: 25px;
+            font-weight: 400;
+            font-size: 1.5em;
+        }
+        
+        .habits-grid {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        }
+        
+        .habit-card {
+            background: linear-gradient(135deg, #f8f5ff 0%, #f0ecff 100%);
+            border: 1px solid rgba(230, 220, 255, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(180, 160, 200, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .habit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #d9d2e9 0%, #c9c0e0 100%);
+        }
+        
+        .habit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(180, 160, 200, 0.12);
+        }
+        
+        .habit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .habit-name {
+            font-size: 1.3em;
+            font-weight: 500;
+            color: #5a4f7a;
+            line-height: 1.4;
+        }
+        
+        .streak {
+            background: linear-gradient(135deg, #e5d9f0 0%, #d8c9e9 100%);
+            color: #6a5f8c;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            box-shadow: 0 2px 8px rgba(180, 160, 200, 0.1);
+        }
+        
+        .habit-description {
+            color: #7a6f9c;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-size: 1em;
+        }
+        
+        .habit-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-complete {
+            background: linear-gradient(135deg, #d0e6c0 0%, #bcd8a8 100%);
+            color: #4a6140;
+            flex: 1;
+            min-width: 120px;
+            box-shadow: 0 2px 8px rgba(160, 180, 140, 0.15);
+        }
+        
+        .btn-complete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(160, 180, 140, 0.25);
+            color: #3a512f;
+        }
+        
+        .btn-skip {
+            background: linear-gradient(135deg, #f0e9f0 0%, #e5d9e5 100%);
+            color: #6a5f6c;
+            flex: 1;
+            min-width: 100px;
+            box-shadow: 0 2px 8px rgba(180, 160, 180, 0.15);
+        }
+        
+        .btn-skip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(180, 160, 180, 0.25);
+            color: #5a4f5c;
+        }
+        
+        .btn-delete {
+            background: linear-gradient(135deg, #f0d9d9 0%, #e8c9c9 100%);
+            color: #8b6f6f;
+            flex: 0.5;
+            min-width: 60px;
+            box-shadow: 0 2px 8px rgba(180, 140, 140, 0.15);
+        }
+        
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(180, 140, 140, 0.25);
+            color: #7b5f5f;
+        }
+        
+        .records-list {
+            margin-top: 15px;
+            font-size: 0.85em;
+            color: #a89ebf;
+            border-top: 1px solid #e5d9f0;
+            padding-top: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #a89ebf;
+            font-size: 1.1em;
+            grid-column: 1 / -1;
+        }
+        
+        .error {
+            background: linear-gradient(135deg, #f0d9d9 0%, #e8c9c9 100%);
+            color: #8b6f6f;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(180, 160, 200, 0.08);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: #a89ebf;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state::before {
+            content: '🌱';
+            font-size: 3em;
+            display: block;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 30px;
+                border-radius: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .habits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .habit-actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .habit-card {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Кастомные скроллбары */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1ece5;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d9d2e9 0%, #c9c0e0 100%);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #d4cae5 0%, #c2b5d9 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Трекер привычек</h1>
+            <p>Создавайте хорошие привычки в мягком ритме</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>🌸 Новая привычка</h2>
+                <form id="habitForm">
+                    <div class="form-group">
+                        <label for="name">Название привычки</label>
+                        <input type="text" id="name" name="name" required 
+                               placeholder="Например: Утренняя медитация...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Описание (необязательно)</label>
+                        <textarea id="description" name="description" rows="3" 
+                                  placeholder="Небольшое описание или мотивация..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">✨ Добавить привычку</button>
+                </form>
+            </div>
+            
+            <div class="habits-list">
+                <h2>🌼 Мои привычки</h2>
+                <div class="habits-grid" id="habitsContainer">
+                    <div class="loading">Загружаем ваши привычки...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/habits';
+        
+        // Загрузка всех привычек
+        async function loadHabits() {
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('Ошибка загрузки');
+                const habits = await response.json();
+                displayHabits(habits);
+            } catch (error) {
+                document.getElementById('habitsContainer').innerHTML = 
+                    '<div class="error">Не удалось загрузить привычки: ' + error.message + '</div>';
+            }
+        }
+        
+        // Отображение привычек
+        function displayHabits(habits) {
+            const container = document.getElementById('habitsContainer');
+            
+            if (habits.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Пока нет привычек</h3>
+                        <p>Добавьте свою первую привычку и начните свой путь к лучшему себе</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = habits.map(habit => `
+                <div class="habit-card">
+                    <div class="habit-header">
+                        <div class="habit-name">${habit.name}</div>
+                        <div class="streak">🔥 ${habit.streak} дней</div>
+                    </div>
+                    
+                    ${habit.description ? `<div class="habit-description">${habit.description}</div>` : ''}
+                    
+                    <div class="habit-actions">
+                        <button class="btn-complete" onclick="markComplete(${habit.id})">
+                            <span>✅</span> Выполнено
+                        </button>
+                        <button class="btn-skip" onclick="markSkipped(${habit.id})">
+                            <span>⏭️</span> Пропустить
+                        </button>
+                        <button class="btn-delete" onclick="deleteHabit(${habit.id})">
+                            <span>🗑️</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Добавление новой привычки
+        document.getElementById('habitForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const habitData = {
+                name: formData.get('name'),
+                description: formData.get('description')
+            };
+            
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(habitData)
+                });
+                
+                if (!response.ok) throw new Error('Ошибка создания привычки');
+                
+                e.target.reset();
+                loadHabits();
+                
+            } catch (error) {
+                alert('Не удалось создать привычку: ' + error.message);
+            }
+        });
+        
+        // Отметить как выполненное
+        async function markComplete(habitId) {
+            const today = new Date().toISOString().split('T')[0];
+            
+            try {
+                await fetch(`${API_URL}/${habitId}/records`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        date: today,
+                        completed: true
+                    })
+                });
+                
+                loadHabits();
+                
+            } catch (error) {
+                alert('Не удалось отметить выполнение: ' + error.message);
+            }
+        }
+        
+        // Отметить как пропущенное
+        async function markSkipped(habitId) {
+            const today = new Date().toISOString().split('T')[0];
+            
+            try {
+                await fetch(`${API_URL}/${habitId}/records`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        date: today,
+                        completed: false
+                    })
+                });
+                
+                loadHabits();
+                
+            } catch (error) {
+                alert('Не удалось отметить пропуск: ' + error.message);
+            }
+        }
+        
+        // Удалить привычку
+        async function deleteHabit(habitId) {
+            if (!confirm('Удалить эту привычку?')) return;
+            
+            try {
+                await fetch(`${API_URL}/${habitId}`, {
+                    method: 'DELETE'
+                });
+                
+                loadHabits();
+                
+            } catch (error) {
+                alert('Не удалось удалить привычку: ' + error.message);
+            }
+        }
+        
+        // Загружаем привычки при загрузке страницы
+        loadHabits();
+        
+        // Плавная анимация появления
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
